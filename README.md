@@ -9,6 +9,11 @@ A feature for manufacturing software that scores suppliers only on the problems 
 - [brief.md](brief.md): product brief
 
 ## Try it
+- **Quick look (opens in your browser):** https://lesesnec.github.io/supplier-scorecard/supplier_scorecard.html
+- **Also on claude.ai:** https://claude.ai/artifact/6T2ZDLDSqveTNNdEvAhdmP
+
+Both are the same app; the scorecard needs no AI, so they work the same.
+
 1. Click **Supplier D** ("Act now").
 2. Open "See each report" and change a few causes to "Our design". The call softens.
 3. Click **Supplier F** to see "Too early to judge".
