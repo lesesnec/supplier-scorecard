@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier Scorecard: product proposal</title>
+<style>
+:root{--red:#d92d20;--orange:#f08c00;--green:#12a05c;--gray:#c4c4bf;color-scheme:light;--bg:#e9e9e6;--page:#fff;--surface-2:#f7f7f5;--text:#191919;--muted:#626262;--border:#e4e4e1;--accent:#1f6fd1;--accent-bg:#eaf2fd;--crit-bg:#fdf1f0}
+@media (prefers-color-scheme:dark){:root{--red:#f97066;--orange:#f5a35c;--green:#4ed39a;--gray:#5c5c5c;color-scheme:dark;--bg:#0c0c0c;--page:#1c1c1c;--surface-2:#242424;--text:#efefef;--muted:#a3a3a3;--border:#333;--accent:#4d9af0;--accent-bg:#16273d;--crit-bg:#3b1715}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:32px 16px}
+.page{width:min(1200px,100%);aspect-ratio:16/9;margin:0 auto 32px;background:var(--page);border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,.08);padding:48px 64px;position:relative;display:flex;flex-direction:column;overflow:hidden}
+.pn{position:absolute;bottom:22px;right:32px;font-size:12px;color:var(--muted)}
+.foot{position:absolute;bottom:20px;left:64px;font-size:12px;color:var(--muted)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+
+/* page 1 */
+.title{justify-content:center}
+.title .eyebrow{margin-bottom:18px}
+.title h1{font-size:76px;line-height:1;margin:0 0 22px;letter-spacing:-.025em}
+.title .what{font-size:30px;line-height:1.3;max-width:900px;margin:0 0 34px;font-weight:500}
+.title .what b{color:var(--accent);font-weight:700}
+.does{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1000px}
+.does>div{border-top:4px solid var(--c);padding-top:12px}
+.does .k{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.does .v{font-size:19px;font-weight:600;margin-top:4px;line-height:1.3}
+.by{position:absolute;bottom:56px;left:64px;font-size:15px;color:var(--muted)}
+
+/* page 2 */
+.problem{padding-bottom:60px}.problem h2{font-size:26px;line-height:1.25;margin:6px 0 16px;max-width:1000px;letter-spacing:-.01em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;min-height:0}
+.col{border:1px solid var(--border);border-radius:14px;padding:14px 18px;display:flex;flex-direction:column;background:var(--surface-2)}
+.col .h{display:flex;flex-direction:column;gap:4px}
+.col h3{font-size:19px;margin:0;line-height:1.25}
+.stat{white-space:nowrap;font-weight:600;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.dots{display:inline-flex;gap:3px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--red)}
+.col .sub{font-size:14.5px;font-weight:600;margin:4px 0 8px}
+.rows{display:grid;gap:5px;font-size:13.5px;line-height:1.35}
+.rows div{display:grid;grid-template-columns:265px 1fr;gap:12px;align-items:baseline;padding:5px 10px;background:var(--page);border-radius:8px;border-left:4px solid var(--red)}
+.rows .who{color:var(--muted);font-size:12.5px;display:flex;gap:7px;align-items:baseline}.num{flex:none;display:inline-flex;width:17px;height:17px;border-radius:50%;background:var(--border);color:var(--text);font-size:10.5px;align-items:center;justify-content:center;transform:translateY(-1px)}.rows .t{font-weight:600}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;line-height:1.3;background:var(--page);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.tbl th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+.tbl td{padding:5px 10px;border-bottom:1px solid var(--border);vertical-align:top}.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{width:60%;color:var(--muted);font-size:12px;white-space:nowrap!important;border-right:1px solid var(--border)}
+.tbl td:last-child{font-weight:600}.tbl td:first-child b.num{margin-right:7px}
+blockquote{margin:auto 0 0;padding:8px 0 0;font-size:13.5px;line-height:1.45;font-style:italic}
+blockquote span{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:4px}
+
+.needs{padding-bottom:60px}.needs h2{font-size:26px;line-height:1.25;margin:6px 0 18px;max-width:1000px;letter-spacing:-.01em}
+.tbl.big{font-size:14px}.tbl.big td{padding:9px 14px;vertical-align:middle}.tbl.big th{padding:8px 14px}
+.tbl.big td:first-child{width:auto;white-space:normal!important;color:var(--text);font-size:14px}.tbl.big td:first-child b{font-weight:700}
+.tbl.big .why{color:var(--muted);font-size:12.5px;font-weight:400;margin-top:1px}
+.tbl.big td.cnt{white-space:nowrap;font-weight:700;width:170px}.tbl.big td.ids{font-weight:500;color:var(--muted);width:150px}
+.dots.sm{margin-right:8px;vertical-align:-1px}.dots.sm i{width:9px;height:9px}.dots i.off{background:var(--gray)}
+.needs blockquote{margin:auto 0 0}
+.solution{padding-bottom:52px}.solution h2{font-size:26px;line-height:1.25;margin:6px 0 16px;letter-spacing:-.01em}
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 16px}
+.qs div{border-left:5px solid var(--c);background:var(--surface-2);border-radius:0 10px 10px 0;padding:8px 14px;font-size:18px;font-weight:700}
+.qs span{display:block;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.tbl.sol td:first-child{width:250px}.tbl.sol td.how{font-size:13.5px;font-weight:400;color:var(--text);white-space:normal}.tbl.sol td.st{width:220px;white-space:nowrap}
+.stp{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;border:1.5px solid var(--c);color:var(--text);margin:1px 2px 1px 0}
+.proto{padding-bottom:52px}.proto h2{font-size:26px;line-height:1.25;margin:6px 0 16px;letter-spacing:-.01em}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start;min-height:0}
+.shot{margin:0;display:flex;flex-direction:column;gap:8px;min-height:0}
+.qh{border-left:5px solid var(--c);padding:2px 0 2px 10px;font-size:17px;font-weight:700}.qh span{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.shot img{width:100%;max-height:330px;object-fit:cover;object-position:top;border:1px solid var(--border);border-radius:10px}
+.shot figcaption{font-size:13px;color:var(--muted);line-height:1.4}
+.foot a{color:var(--accent)}
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+.goals>div{border:1px solid var(--border);border-top:5px solid var(--c);border-radius:12px;background:var(--surface-2);padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.gn{font-size:19px;font-weight:700;line-height:1.25;display:flex;gap:10px;align-items:flex-start}
+.gn i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center;margin-top:-1px}
+.gm{font-size:14px;color:var(--muted);line-height:1.35}
+.gr{background:var(--page);border:1px solid var(--border);border-radius:10px;padding:10px 12px}.gr b.g{color:var(--green)}.gr .est{font-size:11.5px;color:var(--muted);margin-top:2px}.gr b{display:block;font-size:22px;margin-top:4px;color:var(--text)}
+.tv{display:flex;align-items:center;gap:10px;background:var(--page);border:1px solid var(--border);border-radius:10px;padding:12px}
+.tv span{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.tv b{font-size:21px;line-height:1.2}.tv b.g{color:var(--green)}.tv .ar{font-size:22px;color:var(--muted)}
+.roll h2{font-size:26px;line-height:1.25;margin:6px 0 18px;letter-spacing:-.01em;max-width:1000px}
+.rr{display:grid;grid-template-columns:1fr 1.25fr;gap:28px}
+.sh{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 14px}
+.steps i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.steps b{display:block;font-size:15px;line-height:1.3}.steps span{display:block;font-size:13px;color:var(--muted);line-height:1.35;margin-top:2px}
+.tbl.rk td{font-size:13.5px;padding:10px 12px;line-height:1.35}.tbl.rk td:first-child{font-weight:600;width:42%}.tbl.rk td:last-child{color:var(--muted);font-weight:400}
+.measure{padding-bottom:52px}.measure h2{font-size:26px;line-height:1.25;margin:6px 0 16px;letter-spacing:-.01em;max-width:1000px}
+.ns{border:1px solid var(--border);border-left:6px solid var(--accent);border-radius:0 12px 12px 0;background:var(--accent-bg);padding:14px 20px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 24px;margin:0 0 16px}
+.ns .nk{grid-column:1/-1;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.ns .nm{font-size:21px;font-weight:700}
+.ns .nv{display:flex;align-items:center;gap:14px}.ns .nv span{display:block;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:700}.ns .nv b{font-size:19px}.ns .nv b.g{color:var(--green)}.ns .ar{font-size:22px;color:var(--muted)}
+.tbl.met td.ty{width:140px}.tbl.met td:nth-child(2){font-weight:500;color:var(--text);font-size:14px;white-space:normal}.tbl.met td.tg{width:220px;font-weight:700}
+@media screen and (max-width:900px){.page{aspect-ratio:auto;padding:32px 24px 56px}.title h1{font-size:48px}.title .what{font-size:22px}.does,.cols{grid-template-columns:1fr}.rows div{grid-template-columns:1fr}.by{position:static;margin-top:24px}}
+@media print{@page{size:1200px 675px;margin:0}body{background:none;padding:0}.page{margin:0;border-radius:0;box-shadow:none;break-after:page;width:1200px;height:675px}}
+.dots i.gray{background:var(--gray)}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);color:var(--muted)}
+.ev{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ev li{background:var(--page);border:1px solid var(--border);border-left:4px solid var(--c,var(--green));border-radius:8px;padding:8px 12px;font-size:13.5px;line-height:1.35}
+.ev li b{display:block;font-size:14px}.ev li span{color:var(--muted);font-size:12.5px}
+.qq{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:q}
+.qq li{background:var(--page);border:1px dashed var(--gray);border-radius:8px;padding:8px 12px 8px 40px;font-size:14px;font-weight:600;position:relative;counter-increment:q}
+.qq li:before{content:counter(q);position:absolute;left:12px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--border);font-size:11px;display:flex;align-items:center;justify-content:center}
+.first{background:var(--page);border:1px solid var(--border);border-left:4px solid var(--orange);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600;line-height:1.35;margin-bottom:10px}.first span{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}.fl{margin:4px 0 0;padding-left:18px;font-weight:400;font-size:13.5px}.fl li{margin:2px 0}.fl b{font-weight:700}.first em{display:block;font-style:normal;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:3px}
+.problem .col blockquote{margin-top:12px;margin-bottom:0}
+.note{font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:auto;padding-top:10px}
+.pill.thin{background:var(--crit-bg);color:var(--red);border-color:transparent}.pill.some{background:var(--surface-2);color:var(--orange);border-color:var(--orange)}
+.tbl.big td.ids{width:230px}.tbl.big td.cnt{width:150px}
+.next{margin-top:16px;border:1px dashed var(--gray);border-radius:10px;padding:10px 14px;font-size:15px;font-weight:600}.next span{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.problem .hyp{font-size:14px;font-weight:500}
+.hyp{background:var(--page);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:15px;font-weight:600;line-height:1.35;margin-bottom:10px}
+.hyp span{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:2px}
+.yn{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;border:1.5px solid var(--c);color:var(--text)}
+.problem .tbl td:first-child{width:46%;white-space:normal!important}.problem .tbl td:nth-child(2){min-width:170px}.problem .tbl td:last-child{width:90px}
+</style></head><body>
+
+<section class="page title" aria-label="Page 1: title">
+  <div class="eyebrow">Product proposal</div>
+  <h1>Supplier Scorecard</h1>
+  <p class="what">A feature for manufacturing software that <b>scores suppliers only on the defects they caused</b> and <b>shows how much data is behind every score</b>, so buyers drop the right supplier.</p>
+  <div class="does">
+    <div style="--c:var(--accent)"><div class="k">1 · Cause</div><div class="v">Every defect is tagged: supplier, design, handling or workmanship</div></div>
+    <div style="--c:var(--orange)"><div class="k">2 · Enough data?</div><div class="v">Warns when a supplier has had too few deliveries to judge fairly</div></div>
+    <div style="--c:var(--green)"><div class="k">3 · Call</div><div class="v">Each supplier gets a clear call: watch, act, or tighten inspection</div></div>
+  </div>
+  <div class="by">Christiane Lesesne · December 2026</div>
+  <div class="pn">1</div>
+</section>
+
+<section class="page problem" aria-label="Page 2: the problem">
+  <div class="eyebrow">The problem</div>
+  <h2>When a part fails, the supplier gets checked first, but the supplier isn't always the cause.</h2>
+  <div class="cols">
+    <div class="col">
+      <div class="h"><h3>Supplier batches are checked by hand</h3><span class="stat"><span class="dots"><i></i><i></i><i></i><i></i><i class="off"></i></span>4 of 5 earlier interviews</span></div>
+      <div class="sub">Was the supplier the cause?</div>
+      <table class="tbl"><thead><tr><th>Interviewee</th><th>What they traced it to</th><th>Supplier?</th></tr></thead><tbody><tr><td><b class="num">2</b>Test engineer at a drone startup</td><td>Boards from one supplier batch</td><td><span class="yn" style="--c:var(--red)">Yes</span></td></tr><tr><td><b class="num">3</b>Manufacturing engineer at an EV battery maker</td><td>One supplier delivery</td><td><span class="yn" style="--c:var(--red)">Yes</span></td></tr><tr><td><b class="num">4</b>Operations lead at a satellite company</td><td>A connector batch</td><td><span class="yn" style="--c:var(--gray)">Unclear</span></td></tr><tr><td><b class="num">5</b>Production lead at an electronics company</td><td>A setup problem, not the parts</td><td><span class="yn" style="--c:var(--green)">No</span></td></tr></tbody></table>
+    </div>
+    <div class="col">
+      <div class="h"><h3>What 4 buyer conversations said</h3><span class="stat"><span class="dots"><i style="background:var(--orange)"></i><i style="background:var(--orange)"></i><i style="background:var(--orange)"></i><i style="background:var(--orange)"></i></span>4 buyers</span></div>
+      <div class="hyp"><span>Suppliers get blamed for our mistakes · heard</span>Parts blamed on the supplier turned out to be our fault: an outdated drawing sent to them, poor storage in our warehouse, or our own assembly damaging them.</div>
+      <div class="hyp"><span>New suppliers are judged on too little · heard</span>With only a few deliveries, buyers fall back on samples, small trial orders, recommendations or gut feeling, and don't want a score to punish a supplier for lack of data.</div>
+      <div class="hyp"><span>Bad parts slip past incoming checks · heard</span>Parts that passed a visual check or a small sample failed later, in assembly or electrical testing.</div>
+    </div>
+  </div>
+  <div class="foot">Left: five Containment interviews, paraphrased. Right: purchasing, operations and product development leads; themes summarized, not quotes.</div>
+  <div class="pn">2</div>
+</section>
+
+<section class="page solution" aria-label="Page 3: the solution">
+  <div class="eyebrow">The solution</div>
+  <h2>Supplier Scorecard answers three questions for every supplier.</h2>
+  <div class="qs">
+    <div style="--c:var(--accent)"><span>1 · Cause</span>Which problems were really theirs?</div>
+    <div style="--c:var(--orange)"><span>2 · Enough data?</span>Is there enough data to judge?</div>
+    <div style="--c:var(--green)"><span>3 · Call</span>What should we do?</div>
+  </div>
+  <table class="tbl big sol"><thead><tr><th>Need, and who raised it</th><th>How Supplier Scorecard meets it</th><th>Step</th></tr></thead><tbody><tr><td><b>Don't blame suppliers for our mistakes</b><div class="why">Buyer conversations; earlier interviewee 5</div></td><td class="how">Every problem report says who caused it: the supplier, our design, our handling or our assembly. Only the ones the supplier caused count toward their score, and anyone can correct a tag.</td><td class="st"><span class="stp" style="--c:var(--accent)">1 · Cause</span></td></tr><tr><td><b>Don't punish a supplier with little data</b><div class="why">Buyer conversations</div></td><td class="how">A supplier with fewer than 10 deliveries is marked "Too early to judge" and shows the range its real rate could fall in.</td><td class="st"><span class="stp" style="--c:var(--orange)">2 · Enough data?</span></td></tr><tr><td><b>Catch parts that slip past our checks</b><div class="why">Buyer conversations</div></td><td class="how">Counts how many of a supplier's problems were found later, in production or testing, and suggests checking their parts more closely.</td><td class="st"><span class="stp" style="--c:var(--green)">3 · Call</span></td></tr><tr><td><b>Show how the score was worked out</b><div class="why">Buyer conversations</div></td><td class="how">Every call lists its reasons in plain words and shows the reports behind it.</td><td class="st"><span class="stp" style="--c:var(--accent)">1 · Cause</span> <span class="stp" style="--c:var(--green)">3 · Call</span></td></tr><tr><td><b>Leave the decision to a person</b><div class="why">Buyer conversations</div></td><td class="how">The scorecard suggests a call; the buyer makes it.</td><td class="st"><span class="stp" style="--c:var(--green)">3 · Call</span></td></tr></tbody></table>
+  <div class="pn">3</div>
+</section>
+
+<section class="page proto" aria-label="Page 4: the prototype">
+  <div class="eyebrow">The prototype</div>
+  <h2>A working prototype, tested with sample data.</h2>
+  <div class="shots"><figure class="shot"><div class="qh" style="--c:var(--accent)"><span>1 · Cause</span>Which problems were really theirs?</div><img src="assets/proposal/app_cause.png" alt="Prototype: problem reports split by cause"><figcaption>Supplier D: 9 of 11 problem reports were theirs. The other 2 were ours, so they don't count against them.</figcaption></figure><figure class="shot"><div class="qh" style="--c:var(--orange)"><span>2 · Enough data?</span>Is there enough data to judge?</div><img src="assets/proposal/app_data.png" alt="Prototype: wide range for a supplier with 3 deliveries"><figcaption>Supplier F has only 3 deliveries, so the scorecard says it's too early to judge instead of giving a score.</figcaption></figure><figure class="shot"><div class="qh" style="--c:var(--green)"><span>3 · Call</span>What should we do?</div><img src="assets/proposal/app_call.png" alt="Prototype: suggested call with reasons"><figcaption>Supplier D's call comes with its reasons: 32% bad deliveries against 12% for all suppliers, and most problems slipped past our checks.</figcaption></figure></div>
+  <div class="foot">All data is sample data. Try it: <a href="supplier_scorecard.html">supplier_scorecard.html</a></div>
+  <div class="pn">4</div>
+</section>
+
+<section class="page measure" aria-label="Page 5: measuring success">
+  <div class="eyebrow">Measuring success</div>
+  <h2>Success means fair calls, fewer bad parts on the line, and no snap judgments.</h2>
+  <div class="goals"><div style="--c:var(--accent)"><div class="gn"><i>1</i>Fair calls</div><div class="gr"><div class="gm">Problem reports with a cause tagged rise above</div><b>95%</b></div><div class="gr"><div class="gm">Suppliers dropped for problems that weren't theirs fall to</div><b>0</b></div></div><div style="--c:var(--red)"><div class="gn"><i>2</i>Fewer bad parts on the line</div><div class="gr"><div class="gm">Supplier problems found after incoming checks fall by</div><b>50%</b></div><div class="gr"><div class="gm">Calls the buyer followed rise above</div><b>80%</b></div></div><div style="--c:var(--orange)"><div class="gn"><i>3</i>No snap judgments</div><div class="gr"><div class="gm">Suppliers with under 10 deliveries given a drop call stay at</div><b>0</b></div><div class="gr"><div class="gm">Calls the buyer can explain from the screen alone rise above</div><b>90%</b></div></div></div>
+  <div class="pn">5</div>
+</section>
+
+<section class="page roll" aria-label="Page 6: rollout and risks">
+  <div class="eyebrow">Rollout and risks</div>
+  <h2>Three teams tested it and found it useful. Next: a 4-week pilot on real data, then release to everyone.</h2>
+  <div class="rr">
+    <div>
+      <div class="sh">Current plan</div>
+      <ol class="steps"><li><i style="background:var(--green)">✓</i><div><b>Done: tested with 3 teams</b><span>Operations teams in air logistics and manufacturing tried the prototype and said it was useful. One asked for a simpler, easier screen, and it was simplified.</span></div></li><li><i style="background:var(--green)">2</i><div><b>Next: pilot on real data for 4 weeks</b><span>Start with teams that already log problem reports, and tag a cause on every new one. Check that buyers agree with the calls.</span></div></li><li><i style="background:var(--green)">3</i><div><b>Later: release to all customers</b><span>Then add on-time delivery and price to the call, and share scorecards with suppliers.</span></div></li></ol>
+    </div>
+    <div>
+      <div class="sh">Risks</div>
+      <table class="tbl big rk"><thead><tr><th>Risk</th><th>How we reduce it</th></tr></thead><tbody><tr><td>Cause tags are wrong or skipped</td><td>Tagging is one click on the report, a missing tag is flagged, and anyone can correct it</td></tr><tr><td>A supplier is dropped on a bad score</td><td>The scorecard only suggests; the buyer decides, and every call shows its reasons</td></tr><tr><td>New suppliers look worse or better than they are</td><td>Under 10 deliveries is marked too early to judge, with the likely range shown</td></tr><tr><td>Buyer interviews are summarized, not quoted</td><td>Confirm who said what; 3 teams have since tested the prototype</td></tr></tbody></table>
+    </div>
+  </div>
+  <div class="pn">6</div>
+</section>
+
+</body></html>
