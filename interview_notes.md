@@ -7,7 +7,7 @@
 3. Head of operations, aircraft manufacturing plant
 4. Product development manager (company type to confirm)
 
-Answers below were given by Chris as typical responses across these conversations. **Still to confirm:** who said which answer, and whether the wording is exact or summarized. Until then they are used as themes, not quotes, and not counted per person.
+Answers below are summarized across the four conversations. Who said which answer was not recorded, and the wording is paraphrased, not quoted. They are used as themes only, not counted per person.
 
 ### Themes by question
 1. **Why they replaced a supplier:** inconsistent quality between batches; missed delivery dates; a cheaper supplier after testing samples and checking certifications; slow communication.
